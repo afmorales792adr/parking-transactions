@@ -24,10 +24,12 @@ async function bootstrap() {
     app.useGlobalFilters(new HttpExceptionFilter());
 
     // Configuración de Swagger
+    const serverUrl = process.env.IS_OFFLINE ? '/' : '/dev';
     const config = new DocumentBuilder()
       .setTitle('Parking Transactions API')
       .setDescription('The parking transactions API description')
       .setVersion('1.0')
+      .addServer(serverUrl)
       .build();
     const document = SwaggerModule.createDocument(app, config);
     SwaggerModule.setup('api/docs', app, document);

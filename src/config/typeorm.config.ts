@@ -13,5 +13,6 @@ export const AppDataSource = new DataSource({
   entities: [join(__dirname, '../**/*.entity{.ts,.js}')],
   migrations: [join(__dirname, '../migrations/*{.ts,.js}')],
   synchronize: false,
+  ssl: true,
   logging: process.env.NODE_ENV === 'development',
 });
