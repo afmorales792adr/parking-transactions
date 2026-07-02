@@ -1,0 +1,34 @@
+service: parking-transactions
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-1
+  environment:
+    NODE_ENV: ${env:NODE_ENV, 'development'}
+    DB_HOST: ${env:DB_HOST, 'localhost'}
+    DB_PORT: ${env:DB_PORT, '5438'}
+    DB_USERNAME: ${env:DB_USERNAME, 'parking_admin'}
+    DB_PASSWORD: ${env:DB_PASSWORD, 'D3v310p3r'}
+    DB_NAME: ${env:DB_NAME, 'parking_transactions'}
+    PARKING_RATE_PER_HOUR: ${env:PARKING_RATE_PER_HOUR, '3000'}
+
+plugins:
+  - serverless-plugin-typescript
+  - serverless-offline
+
+custom:
+  serverless-offline:
+    httpPort: 3000
+    noPrependStageInUrl: true
+
+functions:
+  main:
+    handler: src/lambda.handler
+    events:
+      - http:
+          method: ANY
+          path: /
+      - http:
+          method: ANY
+          path: '{proxy+}'
